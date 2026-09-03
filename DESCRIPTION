@@ -1,6 +1,6 @@
 Package: rMIDAS2
 Title: Multiple Imputation with 'MIDAS2' Denoising Autoencoders
-Version: 0.1.1
+Version: 0.2.0
 Authors@R: c(
     person("Thomas", "Robinson", email = "t.robinson7@lse.ac.uk",
            role = c("aut", "cre")),
@@ -19,7 +19,6 @@ URL: https://github.com/MIDASverse/MIDAS2
 BugReports: https://github.com/MIDASverse/MIDAS2/issues
 Depends: R (>= 4.1.0)
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 SystemRequirements: Python (>= 3.9) with the 'midasverse-midas-api'
         package
 Imports: curl, httr2 (>= 1.0.0), processx (>= 3.8.0), rlang (>= 1.1.0)
@@ -27,10 +26,11 @@ Suggests: arrow, jsonlite, reticulate, testthat (>= 3.0.0), knitr,
         rmarkdown
 VignetteBuilder: knitr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: no
-Packaged: 2026-03-08 10:22:49 UTC; t.robinson7
+Packaged: 2026-09-03 11:20:08 UTC; t.robinson7
 Author: Thomas Robinson [aut, cre],
   Ranjit Lall [aut]
 Maintainer: Thomas Robinson <t.robinson7@lse.ac.uk>
 Repository: CRAN
-Date/Publication: 2026-03-12 08:30:08 UTC
+Date/Publication: 2026-09-03 11:50:08 UTC

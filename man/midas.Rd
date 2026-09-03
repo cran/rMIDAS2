@@ -30,7 +30,8 @@ midas(
 \item{hidden_layers}{Integer vector of hidden layer sizes
 (default \code{c(256, 128, 64)}).}
 
-\item{dropout_prob}{Numeric. Dropout probability (default 0.5).}
+\item{dropout_prob}{Numeric. Dropout probability (default 0.5). See
+"Choosing \code{dropout_prob}" above.}
 
 \item{epochs}{Integer. Number of training epochs (default 75).}
 
@@ -57,6 +58,9 @@ midas(
 }
 \value{
 A list with \code{model_id} and \code{imputations} (a list of data frames).
+Columns keep the classes of \code{data}, and cells that were observed in
+\code{data} are returned exactly (see the "Observed values" section of
+\code{\link[=midas_transform]{midas_transform()}}).
 }
 \description{
 Convenience function that fits a MIDAS model and generates imputations

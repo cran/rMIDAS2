@@ -4,7 +4,7 @@
 \alias{post_json}
 \title{POST JSON and return parsed body}
 \usage{
-post_json(path, body, timeout = 600)
+post_json(path, body, timeout = 600, simplify = TRUE)
 }
 \arguments{
 \item{path}{API path.}
@@ -12,6 +12,9 @@ post_json(path, body, timeout = 600)
 \item{body}{List to send as JSON.}
 
 \item{timeout}{Request timeout in seconds.}
+
+\item{simplify}{Passed to \code{httr2::resp_body_json()} as \code{simplifyVector}.
+Use \code{FALSE} for table responses so that per-column JSON types survive.}
 }
 \value{
 Parsed JSON response as a list.

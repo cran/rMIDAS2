@@ -27,7 +27,8 @@ midas_fit(
 \item{hidden_layers}{Integer vector of hidden layer sizes
 (default \code{c(256, 128, 64)}).}
 
-\item{dropout_prob}{Numeric. Dropout probability (default 0.5).}
+\item{dropout_prob}{Numeric. Dropout probability (default 0.5). See
+"Choosing \code{dropout_prob}" above.}
 
 \item{epochs}{Integer. Number of training epochs (default 75).}
 
@@ -53,16 +54,45 @@ midas_fit(
 \item{...}{Arguments forwarded to \code{\link[=ensure_server]{ensure_server()}}.}
 }
 \value{
-A list with \code{model_id}, \code{n_rows}, \code{n_cols}, \code{col_types}.
+A list with \code{model_id}, \code{n_rows}, \code{n_cols}, \code{col_types} and
+\code{col_meta} (the column types of \code{data}, used by \code{\link[=midas_transform]{midas_transform()}} to
+return imputations with the classes you supplied).
 }
 \description{
 Sends data to the server and fits a MIDAS denoising autoencoder.
 }
+\section{Column types}{
+
+Numeric columns are sent as numbers. Factor, character and logical columns
+are categorical: they are sent via Parquet, which preserves their type so
+that the engine fits a softmax head over the levels of a multi-level factor
+and a binary head over a two-level one. Character and logical columns are
+converted to factors on the way out. The Parquet transport requires the
+\code{arrow} package; without it, data containing categorical columns raise an
+error rather than being silently mangled.
+}
+
+\section{Choosing \code{dropout_prob}}{
+
+The default of 0.5 suits wide data with many columns. On narrow frames --
+fewer than roughly 15 columns -- it removes most of the signal available to
+reconstruct each cell, and a smaller value (around 0.2) can substantially
+improve reconstruction accuracy. \code{corrupt_rate} is generally best left at
+its default. If imputations on a narrow data set look poor, lower
+\code{dropout_prob} before changing anything else.
+}
+
 \examples{
 \dontrun{
 df <- data.frame(X1 = rnorm(200), X2 = rnorm(200), X3 = rnorm(200))
 df$X2[sample(200, 40)] <- NA
 fit <- midas_fit(df, epochs = 10L)
 fit$model_id
+
+# categorical columns are supported directly
+df$grp <- factor(sample(c("a", "b", "c"), 200, TRUE))
+df$grp[sample(200, 30)] <- NA
+fit2 <- midas_fit(df, epochs = 10L)
+fit2$col_types
 }
 }

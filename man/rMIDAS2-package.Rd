@@ -21,6 +21,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Thomas Robinson \email{t.robinson7@lse.ac.uk}
   \item Ranjit Lall \email{ranjit.lall@politics.ox.ac.uk}
 }
 

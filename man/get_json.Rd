@@ -4,12 +4,14 @@
 \alias{get_json}
 \title{GET and return parsed body}
 \usage{
-get_json(path, timeout = 60)
+get_json(path, timeout = 60, simplify = TRUE)
 }
 \arguments{
 \item{path}{API path.}
 
 \item{timeout}{Request timeout in seconds.}
+
+\item{simplify}{Passed to \code{httr2::resp_body_json()} as \code{simplifyVector}.}
 }
 \value{
 Parsed JSON response as a list.

@@ -1,7 +1,8 @@
 #' @importFrom curl form_file
-#' @importFrom httr2 request req_body_json req_body_multipart req_error
-#'   req_perform req_timeout req_url_path req_url_path_append resp_body_json
-#'   resp_status
+#' @importFrom httr2 request req_body_json req_body_multipart
+#' @importFrom httr2 req_error req_perform req_timeout
+#' @importFrom httr2 req_url_path req_url_path_append
+#' @importFrom httr2 resp_body_json resp_status
 #' @importFrom processx process
 #' @importFrom rlang abort inform is_installed
 #' @keywords internal

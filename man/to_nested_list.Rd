@@ -2,17 +2,20 @@
 % Please edit documentation in R/client.R
 \name{to_nested_list}
 \alias{to_nested_list}
-\title{Convert an R matrix / data.frame to a nested list suitable for JSON}
+\title{Convert an all-numeric data frame to a nested list suitable for JSON}
 \usage{
 to_nested_list(x)
 }
 \arguments{
-\item{x}{A matrix or data frame.}
+\item{x}{A matrix or data frame with numeric / logical columns only.}
 }
 \value{
 A nested list of rows.
 }
 \description{
-Convert an R matrix / data.frame to a nested list suitable for JSON
+The \verb{/fit} and \verb{/complete} endpoints accept numbers only. Categorical data
+must go through the parquet transport instead (see \code{\link[=midas_fit]{midas_fit()}}), which
+preserves column types; this helper therefore validates that it has been
+handed numeric data rather than silently coercing.
 }
 \keyword{internal}

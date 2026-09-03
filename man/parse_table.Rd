@@ -4,15 +4,21 @@
 \alias{parse_table}
 \title{Parse a JSON table response into a data.frame}
 \usage{
-parse_table(res)
+parse_table(res, meta = NULL)
 }
 \arguments{
-\item{res}{List with \code{data} and \code{columns} elements.}
+\item{res}{List with \code{data} and \code{columns} elements, parsed with
+\code{simplifyVector = FALSE}.}
+
+\item{meta}{Optional column metadata from \code{\link[=capture_col_meta]{capture_col_meta()}}.}
 }
 \value{
-A data frame.
+A data frame with per-column types preserved.
 }
 \description{
-Parse a JSON table response into a data.frame
+Builds the frame column by column from the unsimplified JSON body. The
+previous implementation went through \code{do.call(rbind, ...)}, which produces a
+character matrix as soon as one column is non-numeric and so returned every
+column -- including numeric ones -- as character.
 }
 \keyword{internal}

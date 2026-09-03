@@ -4,7 +4,7 @@
 \alias{midas_transform}
 \title{Generate multiple imputations}
 \usage{
-midas_transform(model_id, m = 5L, ...)
+midas_transform(model_id, m = 5L, data = NULL, ...)
 }
 \arguments{
 \item{model_id}{A character model ID, or a fitted model object (list with
@@ -12,14 +12,32 @@ a \verb{$model_id} element) as returned by \code{\link[=midas_fit]{midas_fit()}}
 
 \item{m}{Integer. Number of imputations (default 5).}
 
+\item{data}{Optional. The data frame passed to \code{\link[=midas_fit]{midas_fit()}}. When
+supplied, every cell that was observed in \code{data} is restored to its
+original value, so only missing cells differ from the input. Must have
+the same number of rows as the data the model was fitted to.}
+
 \item{...}{Arguments forwarded to \code{\link[=ensure_server]{ensure_server()}}.}
 }
 \value{
-A list of \code{m} data frames, each with imputed values.
+A list of \code{m} data frames, each with imputed values. Columns are
+returned with the classes supplied to \code{\link[=midas_fit]{midas_fit()}}, including factor
+levels and ordering.
 }
 \description{
 Generates \code{m} imputed datasets from a fitted MIDAS model.
 }
+\section{Observed values}{
+
+The imputation engine ingests data as float32, and returns observed cells
+from that downcast copy rather than re-estimating them. An observed numeric
+value therefore comes back as the binary32 round-trip of what you supplied
+-- a relative change of roughly 6e-8, which is invisible on standardised
+covariates but is a change of about 1e-4 on data of order 1000. Pass the
+original frame as \code{data} to have observed cells restored exactly.
+\code{\link[=midas]{midas()}} does this automatically, since it is given the data.
+}
+
 \examples{
 \dontrun{
 df <- data.frame(X1 = rnorm(200), X2 = rnorm(200))
@@ -27,5 +45,9 @@ df$X1[sample(200, 40)] <- NA
 fit <- midas_fit(df, epochs = 10L)
 imps <- midas_transform(fit, m = 10)
 head(imps[[1]])
+
+# restore observed cells exactly
+imps <- midas_transform(fit, m = 10, data = df)
+identical(imps[[1]]$X2[!is.na(df$X2)], df$X2[!is.na(df$X2)])
 }
 }
